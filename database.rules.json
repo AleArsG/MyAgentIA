@@ -1,0 +1,24 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "events": {
+          "$id": {
+            ".validate": "newData.hasChildren(['id','type','title','start'])",
+            "type": { ".validate": "newData.isString() && newData.val().matches(/^(class|assessment|task|birthday|general)$/)" },
+            "title": { ".validate": "newData.isString() && newData.val().length <= 120" },
+            "start": { ".validate": "newData.isString() && newData.val().length <= 25" }
+          }
+        },
+        "studySessions": {
+          "$id": { ".validate": "newData.hasChildren(['id','start','end'])" }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
